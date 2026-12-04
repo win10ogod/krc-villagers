@@ -20,18 +20,18 @@
       }
     },
     {
-      "path": "generic_henshin-cf9824459.jar",
-      "sha256": "3725dcb984b97c52b3aa543da7930d1e436b24946b91abb5d4c50e838dd26e55",
+      "path": "generic_henshin-cf10027632.jar",
+      "sha256": "de79540477b83a45f5b05f296502cb0e0244b80de8c4db3fb0b4087f74a1316a",
       "modid": "generic_henshin",
-      "version": "0.1.140-Z016",
+      "version": "0.1.160-Z041",
       "license": "WTFPL",
       "project": "https://www.curseforge.com/minecraft/mc-mods/generic-henshin",
-      "source_url": "https://www.curseforge.com/minecraft/mc-mods/generic-henshin/files/9824459",
-      "download_url": "https://edge.forgecdn.net/files/9824/459/generic_henshin-Z016.jar",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/generic-henshin/files/10027632",
+      "download_url": "https://edge.forgecdn.net/files/10027/632/generic_henshin-Z041.jar",
       "update": {
         "provider": "curseforge",
         "project_id": 1668781,
-        "file_id": 9824459,
+        "file_id": 10027632,
         "channel": "release"
       }
     },
