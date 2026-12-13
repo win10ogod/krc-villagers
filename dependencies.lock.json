@@ -53,19 +53,19 @@
       }
     },
     {
-      "path": "libs/cloth-config-15.0.140-neoforge.jar",
-      "sha256": "65e722e0d98431a07c45f8bdd8d529a217cc8c175fde1740248bd5c1b4f3c0d4",
+      "path": "libs/cloth-config-15.0.166-neoforge.jar",
+      "sha256": "a9e5a11956b9e1600a7a11565987e2903cf20ef1208554c2daf8e6bba73c130f",
       "modid": "cloth_config",
-      "version": "15.0.140",
+      "version": "15.0.166",
       "license": "GNU LGPLv3",
       "project": "https://github.com/architectury/ClothConfig/issues/",
-      "source_url": "https://modrinth.com/mod/9s6osm5g/version/izKINKFg",
-      "download_url": "https://cdn.modrinth.com/data/9s6osm5g/versions/izKINKFg/cloth-config-15.0.140-neoforge.jar",
+      "source_url": "https://modrinth.com/mod/9s6osm5g/version/hKRoaPL6",
+      "download_url": "https://cdn.modrinth.com/data/9s6osm5g/versions/hKRoaPL6/cloth-config-15.0.166-neoforge.jar",
       "update": {
         "provider": "modrinth",
         "project_id": "9s6osm5g",
-        "version_id": "izKINKFg",
-        "published_at": "2024-09-16T17:18:02.926305Z",
+        "version_id": "hKRoaPL6",
+        "published_at": "2026-12-13T10:27:19.304456Z",
         "channel": "release"
       }
     },
