@@ -36,19 +36,19 @@
       }
     },
     {
-      "path": "libs/PlayerAnimationLibNeoforge-1.1.6+mc.1.21.1.jar",
-      "sha256": "e41ee06000fc95444a482018ec24b3f1e79eb111ca6b8ca119e61ceabf9136c5",
+      "path": "libs/PlayerAnimationLibNeoforge-1.1.7+mc.1.21.1.jar",
+      "sha256": "9de519a185070933caf49a2dad91839cd04ac8933ae8df7bcaa86613148a370c",
       "modid": "player_animation_library",
-      "version": "1.1.6+mc.1.21.1",
+      "version": "1.1.7+mc.1.21.1",
       "license": "MIT License",
       "project": "https://docs.zigythebird.com/pal/intro",
-      "source_url": "https://modrinth.com/mod/ha1mEyJS/version/yjxtkvnD",
-      "download_url": "https://cdn.modrinth.com/data/ha1mEyJS/versions/yjxtkvnD/PlayerAnimationLibNeoforge-1.1.6%2Bmc.1.21.1.jar",
+      "source_url": "https://modrinth.com/mod/ha1mEyJS/version/ohz9nn2P",
+      "download_url": "https://cdn.modrinth.com/data/ha1mEyJS/versions/ohz9nn2P/PlayerAnimationLibNeoforge-1.1.7%2Bmc.1.21.1.jar",
       "update": {
         "provider": "modrinth",
         "project_id": "ha1mEyJS",
-        "version_id": "yjxtkvnD",
-        "published_at": "2026-08-18T04:43:09.756632Z",
+        "version_id": "ohz9nn2P",
+        "published_at": "2026-12-21T03:30:02.077914Z",
         "channel": "release"
       }
     },
