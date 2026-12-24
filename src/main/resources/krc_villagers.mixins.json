@@ -10,6 +10,7 @@
     "FarmingDisplayMixin",
     "ProjectileWeaponAccess",
     "NeoBlasterAccess",
+    "NewBlasterAccess",
     "BlasterAccess",
     "VillagerBrainMixin",
     "KickAccess",

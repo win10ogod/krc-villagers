@@ -38,7 +38,7 @@
 | 游泳 | 跟隨、駐守、自由生活三名村民由深水中浮起並抵達乾燥岸邊，回復空氣且沒有溺水掉血。 |
 | 原版生活 | 無戰鬥的自由生活模式恢復原版 Brain；駐守模式取得行為控制。 |
 
-這些測試共 **52 項**。1.3.1 執行結果收錄在 [測試結果摘要](test-results.md)。本次伺服器日誌保留於本機 `.work/workflow-repair/villagers-tests.log`；後續自動建置的日誌由 Actions 的 `diagnostics` artifact 提供，不納入 Git 倉庫或專案原始碼 ZIP。
+這些測試目前共 **55 項**（1.3.1 時為 52 項）。1.3.1 執行結果收錄在 [測試結果摘要](test-results.md)。本次伺服器日誌保留於本機 `.work/workflow-repair/villagers-tests.log`；後續自動建置的日誌由 Actions 的 `diagnostics` artifact 提供，不納入 Git 倉庫或專案原始碼 ZIP。
 
 ## 實機與畫面
 
@@ -99,5 +99,5 @@
 - 593 條腰帶的覆蓋是**基本裝甲裝備／解除**，不是逐一渲染所有衍生形態。完整視覺實測為 Kuuga、Odin 與 Gaim／Black Ringo；資料驅動的形態連動另有 W／Accel 測試。
 - 多人檢查覆蓋伺服器權限與真實客戶端封包；未同時啟動兩個圖形客戶端，也未在原有完整大型模組包逐項遊玩。
 - `RiderFormChangeItem` 的標準相容、前置物品、前置形態、重設、連動槽位與原 KRC 腰帶更新路徑均有接入。若其他附屬模組把新形態邏輯完全寫在玩家專用 `Item.use` 覆寫中，需為該項新增村民適配。
-- 遠程接入原版 BowItem／CrossbowItem、KRC BaseBlasterItem 的已實作彈種，以及 NeoBaseBlasterItem 的原生 fire 路徑；其他主手武器仍可近戰。這些適配未使用假玩家；其他附屬模組若有獨立的玩家專用右鍵邏輯，需按其介面另行接入。
+- 遠程接入原版 BowItem／CrossbowItem、KRC BaseBlasterItem 的已實作彈種，以及 NeoBaseBlasterItem、NewBaseBlasterItem 的原生 fire 路徑；其他主手武器仍可近戰。這些適配未使用假玩家；其他附屬模組若有獨立的玩家專用右鍵邏輯，需按其介面另行接入。
 - 測試載入時，GH 內針對未安裝 LittleJoys／Super Sentai 的配方，以及 KRC 部分原始配方會產生 `RecipeManager` 錯誤訊息；相關資源 ID 和原始錯誤保留在日誌。它們未阻止本次遊戲載入與功能驗證。

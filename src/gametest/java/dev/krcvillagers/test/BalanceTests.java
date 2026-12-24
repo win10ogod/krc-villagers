@@ -1,13 +1,18 @@
 package dev.krcvillagers.test;
 
+import com.kelco.kamenridercraft.item.base_items.NewBaseBlasterItem;
+import com.kelco.kamenridercraft.world.attribute.KRCAttributes;
 import dev.krcvillagers.*;
+import dev.krcvillagers.mixin.NewBlasterAccess;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -146,6 +151,39 @@ public final class BalanceTests {
     public static void blasterFireRateHasOneSecondFloorAndSurvivesWeaponSwap(GameTestHelper h) { blasterRate(h,item("musou_saber")); }
     @GameTest(template="arena",timeoutTicks=160)
     public static void neoBlasterAlsoRespectsOneSecondFloor(GameTestHelper h) { blasterRate(h,item("gm_01_scorpion")); }
+    private static long shotsInFlight(Villager v) {
+        return v.level().getEntitiesOfClass(Projectile.class,v.getBoundingBox().inflate(4),p->p.getOwner()==v).size();
+    }
+    @GameTest(template="arena",timeoutTicks=100)
+    public static void everyNewBlasterFiresOnceAndRestoresSharedDrawState(GameTestHelper h) {
+        var v=stationary(h);var d=v.getData(KrcVillagers.COMPANION);var meter=v.getAttribute(KRCAttributes.ABILITY_METER);
+        var target=h.spawn(EntityType.HUSK,new BlockPos(12,2,2));target.setNoAi(true);int guns=0;
+        for(var item:BuiltInRegistries.ITEM)if(item instanceof NewBaseBlasterItem) {
+            var gun=new ItemStack(item);var access=(NewBlasterAccess)item;int draw=access.kv$drawTick();
+            meter.setBaseValue(300);d.nextRangedAttack=0;d.items.setStackInSlot(6,gun);CompanionEquipment.bind(v);
+            long before=shotsInFlight(v);
+            // Another player is halfway through drawing the same kind of gun.
+            access.kv$drawTick(7);
+            try {
+                for(int i=0;i<=access.kv$drawTime();i++)RangedCombat.tick(v,target);
+                h.assertTrue(access.kv$drawTick()==7,"shared draw state restored: "+item);
+            } finally { access.kv$drawTick(draw); }
+            h.assertTrue(shotsInFlight(v)==before+1&&gun.getDamageValue()==1,"one real projectile and one durability: "+item);
+            h.assertTrue(meter.getBaseValue()==300-access.kv$meterCost(),"native energy cost charged once: "+item);
+            guns++;
+        }
+        h.assertTrue(guns>0,"KRC still registers guns of the new class");h.succeed();
+    }
+    @GameTest(template="arena",timeoutTicks=100)
+    public static void energyBlasterCannotFireForFree(GameTestHelper h) {
+        var v=stationary(h);var d=v.getData(KrcVillagers.COMPANION);var gun=item("faiz_blaster");
+        int cost=((NewBlasterAccess)gun.getItem()).kv$meterCost();h.assertTrue(cost>0,"fixture gun costs energy");
+        var meter=v.getAttribute(KRCAttributes.ABILITY_METER);meter.setBaseValue(cost-1);
+        d.items.setStackInSlot(6,gun);CompanionEquipment.bind(v);
+        var target=h.spawn(EntityType.HUSK,new BlockPos(12,2,2));target.setNoAi(true);
+        for(int i=0;i<60;i++)h.assertTrue(!RangedCombat.tick(v,target),"falls back to melee without enough energy");
+        h.assertTrue(shotsInFlight(v)==0&&gun.getDamageValue()==0&&meter.getBaseValue()==cost-1,"no free shot and no partial charge");h.succeed();
+    }
     private static void blasterRate(GameTestHelper h,ItemStack first) {
         var v=stationary(h);v.setTradingPlayer(serverPlayer(h));var d=v.getData(KrcVillagers.COMPANION);var second=first.copy();
         d.items.setStackInSlot(6,first);CompanionEquipment.bind(v);
