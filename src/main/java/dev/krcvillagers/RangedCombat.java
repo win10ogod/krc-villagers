@@ -2,6 +2,8 @@ package dev.krcvillagers;
 
 import com.kelco.kamenridercraft.item.base_items.BaseBlasterItem;
 import com.kelco.kamenridercraft.item.base_items.NeoBaseBlasterItem;
+import com.kelco.kamenridercraft.item.base_items.NewBaseBlasterItem;
+import com.kelco.kamenridercraft.world.attribute.KRCAttributes;
 import dev.krcvillagers.mixin.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
@@ -23,6 +25,8 @@ public final class RangedCombat {
     private static final Set<String> LEGACY_PROJECTILES = Set.of("ARROW", "SMALL_FIREBALL", "LARGE_FIREBALL",
             "DRAGON_FIREBALL", "EGG", "ENDER_PEARL", "WIND_CHARGE", "WITHER_SKULL", "FIREWORK");
     public static boolean weapon(ItemStack stack) {
+        // KRC 1.1.7 moved many guns and sword guns to this class; they have no separate melee mode.
+        if (stack.getItem() instanceof NewBaseBlasterItem) return true;
         if (stack.getItem() instanceof NeoBaseBlasterItem gun) return ((NeoBlasterAccess)gun).kv$gunMode();
         if (stack.getItem() instanceof BaseBlasterItem gun) return LEGACY_PROJECTILES.contains(gun.getProjectile().name());
         return stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem;
@@ -41,7 +45,11 @@ public final class RangedCombat {
         var d = v.getData(KrcVillagers.COMPANION);
         var stack = v.getMainHandItem(); var item = stack.getItem();
         if (!weapon(stack)) { stop(v); return false; }
-        boolean krc = item instanceof BaseBlasterItem || item instanceof NeoBaseBlasterItem;
+        // fire() only charges players for these shots. Without the energy, fight in melee instead.
+        int meterCost = item instanceof NewBaseBlasterItem gun ? ((NewBlasterAccess)gun).kv$meterCost() : 0;
+        var meter = v.getAttribute(KRCAttributes.ABILITY_METER);
+        if (meterCost > 0 && (meter == null || meter.getBaseValue() < meterCost)) { stop(v); return false; }
+        boolean krc = item instanceof BaseBlasterItem || item instanceof NeoBaseBlasterItem || item instanceof NewBaseBlasterItem;
         var ammo = !krc && item instanceof ProjectileWeaponItem projectile ? ammo(v, stack, projectile) : ItemStack.EMPTY;
         if (!krc && ammo.isEmpty() && !(item instanceof CrossbowItem && CrossbowItem.isCharged(stack))) { stop(v); return false; }
         if (d.rangedWeapon != stack) { stop(v); d.rangedWeapon = stack; }
@@ -63,7 +71,8 @@ public final class RangedCombat {
         if (now < d.nextRangedAttack || !clearShot(v, target)) { stop(v); return true; }
         var state = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getCompound("krc_villagers_gun");
         if (krc && now < state.getLong("ReadyAt")) { stop(v); return true; }
-        int charge = item instanceof NeoBaseBlasterItem gun ? ((NeoBlasterAccess)gun).kv$drawTime()
+        int charge = item instanceof NewBaseBlasterItem gun ? ((NewBlasterAccess)gun).kv$drawTime()
+                : item instanceof NeoBaseBlasterItem gun ? ((NeoBlasterAccess)gun).kv$drawTime()
                 : item instanceof BaseBlasterItem ? 1 : item instanceof CrossbowItem ? CrossbowItem.getChargeDuration(stack, v) : 20;
         boolean charged = item instanceof CrossbowItem && CrossbowItem.isCharged(stack);
         // KRC's onUseTick mutates fields on the global Item singleton. Do not run it for NPCs.
@@ -73,13 +82,24 @@ public final class RangedCombat {
                 || stack.getOrDefault(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY).contains(Items.FIREWORK_ROCKET));
         boolean arrow = item instanceof BaseBlasterItem gun ? gun.getProjectile().name().equals("ARROW")
                 : item instanceof BowItem || item instanceof CrossbowItem && !firework
-                || item instanceof NeoBaseBlasterItem gun && ((NeoBlasterAccess)gun).kv$projectile().contains("arrow");
+                || item instanceof NeoBaseBlasterItem gun && ((NeoBlasterAccess)gun).kv$projectile().contains("arrow")
+                || item instanceof NewBaseBlasterItem gun && ((NewBlasterAccess)gun).kv$projectile().contains("arrow");
         float velocity = item instanceof CrossbowItem ? firework ? 1.6f : 3.15f : 3;
         var boost = v.getEffect(com.kelco.kamenridercraft.effects.EffectCore.SHOT_BOOST);
         if (boost != null && item instanceof BaseBlasterItem) velocity = 2 * (boost.getAmplifier() + 1);
-        else if (boost != null && item instanceof NeoBaseBlasterItem) velocity = 4;
+        else if (boost != null && krc) velocity = 4;
         aim(v, target, arrow, velocity);
-        if (item instanceof NeoBaseBlasterItem gun) {
+        if (item instanceof NewBaseBlasterItem gun) {
+            var access = (NewBlasterAccess)gun;
+            // drawTick belongs to the shared Item, so a player's half-drawn gun must get it back.
+            int oldDraw = access.kv$drawTick();
+            try { access.kv$drawTick(Math.max(1, access.kv$drawTime())); gun.fire(v, v.getLookAngle()); }
+            finally { access.kv$drawTick(oldDraw); }
+            if (meterCost > 0) meter.setBaseValue(meter.getBaseValue() - meterCost);
+            int capacity = Math.max(1, access.kv$ammo());
+            magazine(stack, now, capacity, access.kv$rate(), access.kv$reloadPerShot() * capacity);
+            stack.hurtAndBreak(1, v, EquipmentSlot.MAINHAND);
+        } else if (item instanceof NeoBaseBlasterItem gun) {
             var access = (NeoBlasterAccess)gun;
             int oldDraw = access.kv$drawTick();
             try { access.kv$drawTick(Math.max(1, access.kv$drawTime())); gun.fire(v, v.getLookAngle()); }

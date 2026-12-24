@@ -4,34 +4,34 @@
   "java": 21,
   "files": [
     {
-      "path": "kamenridercraft-1.1.6.jar",
-      "sha256": "c3eb7b0582a93d8decac12c587bf480a617658d56e3d3de9eaed6007065664cb",
+      "path": "kamenridercraft-1.1.7.1.jar",
+      "sha256": "81d37f043ee053dffe02c80918ad030291c796e1b8760546735e18d051e1a180",
       "modid": "kamenridercraft",
-      "version": "1.1.6",
+      "version": "1.1.7",
       "license": "MIT License",
       "project": "https://www.curseforge.com/minecraft/mc-mods/kamen-rider-craft",
-      "source_url": "https://www.curseforge.com/minecraft/mc-mods/kamen-rider-craft/files/9517826",
-      "download_url": "https://edge.forgecdn.net/files/9517/826/kamenridercraft-1.1.6.jar",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/kamen-rider-craft/files/10531278",
+      "download_url": "https://edge.forgecdn.net/files/10531/278/kamenridercraft-1.1.7.1.jar",
       "update": {
         "provider": "curseforge",
         "project_id": 306845,
-        "file_id": 9517826,
+        "file_id": 10531278,
         "channel": "release"
       }
     },
     {
-      "path": "generic_henshin-cf10027632.jar",
-      "sha256": "de79540477b83a45f5b05f296502cb0e0244b80de8c4db3fb0b4087f74a1316a",
+      "path": "generic_henshin-cf10545547.jar",
+      "sha256": "268bd68bb701383c010c4767cf5e9b3f159f8f7349be81f14e18ad478e502f4d",
       "modid": "generic_henshin",
-      "version": "0.1.160-Z041",
+      "version": "0.1.201-Z082",
       "license": "WTFPL",
       "project": "https://www.curseforge.com/minecraft/mc-mods/generic-henshin",
-      "source_url": "https://www.curseforge.com/minecraft/mc-mods/generic-henshin/files/10027632",
-      "download_url": "https://edge.forgecdn.net/files/10027/632/generic_henshin-Z041.jar",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/generic-henshin/files/10545547",
+      "download_url": "https://edge.forgecdn.net/files/10545/547/generic_henshin-Z082.jar",
       "update": {
         "provider": "curseforge",
         "project_id": 1668781,
-        "file_id": 10027632,
+        "file_id": 10545547,
         "channel": "release"
       }
     },
